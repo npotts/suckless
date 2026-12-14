@@ -1,0 +1,33 @@
+[package]
+name = "mqttsuckless"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.37"
+egui_extras = "0.37"
+rumqttc = { version = "0.25", default-features = false, features = ["websocket", "use-rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+rustls-native-certs = "0.8"
+chrono = { version = "0.4.40", default-features = false, features = ["clock"] }
+bytes = "1"
+serde = { version = "1", features = ["derive"] }
+quick-xml = "0.42"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "bmp", "webp"] }
+serde-saphyr = "2"
+dirs = "7"
+serde_json = { version = "1.0.150", features = ["preserve_order", "arbitrary_precision"] }
+egui = { version = "0.37", features = ["monochrome_emoji_fonts"] }
+base64 = "0.22"
+rfd = "0.17.2"
+pollster = "1.0.1"
+egui_plot = "0.38"
+regex = "1.13.1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[dev-dependencies]
+egui_kittest = { version = "0.37", features = ["eframe", "snapshot", "wgpu"] }

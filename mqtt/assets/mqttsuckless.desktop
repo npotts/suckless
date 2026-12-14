@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=mqttsuckless
+GenericName=MQTT client
+Comment=Watch, decode, plot and publish MQTT messages
+Exec=mqttsuckless %U
+Icon=mqttsuckless
+Terminal=false
+Categories=Development;Network;Utility;
+StartupWMClass=mqttsuckless

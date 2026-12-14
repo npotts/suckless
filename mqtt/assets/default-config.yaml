@@ -1,0 +1,166 @@
+# mqttsuckless configuration.
+#
+# Installed on first run from the defaults packaged with the app. The app
+# rewrites this file as you change settings (and drops these comments when it
+# does), so edit it while the app is closed.
+
+# Named broker connections. Each keeps its own subscriptions, the topics its
+# Monitor Topic / Text Stream / Plot tabs follow, and its Send pane settings.
+# Set `default: true` (and `auto_connect: true`) on one to connect at start.
+connections:
+- name: localhost
+  default: false
+  auto_connect: false
+  host: localhost
+  port: 1883
+  transport: tcp
+  ws_path: /mqtt
+  protocol: "3.1.1"
+  client_id: ""
+  username: ""
+  password: ""
+  keep_alive_secs: 30
+  clean_session: true
+  subscriptions:
+  - topic: '#'
+    qos: 0
+    enabled: true
+  watch: null
+  stream: null
+  publish:
+    topic: ""
+    qos: 0
+    retain: false
+    format: text
+    text: ""
+    response_topic: ""
+    timeout_secs: 5.0
+    repeat: false
+    interval_secs: 1.0
+    duration_secs: 0.0
+  plot: null
+  plot_options:
+    regex: ""
+    window: 10m
+
+# The connection selected when the app last closed.
+last_connection: null
+
+# Look and layout. `theme` is "System", "Dark", "Light" or a name from `themes`.
+ui:
+  show_log: true
+  tab: monitor
+  stream_time: true
+  stream_topic: true
+  bottom: log
+  show_props: false
+  theme: System
+  opacity: 1.0
+  icons: true
+  custom_title_bar: true
+
+# How the payload viewer lays out each format (also Settings > Payload formats).
+decoders:
+  json_indent: 2           # spaces per level in pretty JSON
+  xml_indent: 2            # spaces per level in pretty XML
+  hex_bytes_per_line: 16   # bytes per hex dump line
+  base64_line_chars: 76    # characters per Base64 line (multiple of 4); 0: no line breaks
+
+# Keyboard shortcuts, like "Ctrl+Shift+P", "F12" or "Escape" ("Ctrl" is Cmd on
+# a Mac); "" for none. Also editable in Settings > Keys.
+keys:
+  clear: Escape
+  toggle_pane: F12
+  toggle_props: F11
+  pause: F1
+  connect: Ctrl+K
+  settings: Ctrl+Comma
+  tab_observe: Ctrl+1
+  tab_monitor: Ctrl+2
+  tab_stream: Ctrl+3
+  tab_plot: Ctrl+4
+  quit: Ctrl+Q
+
+# Named patterns for the Plot tab's "Value" field.
+#
+# Starting with $, a JSON path:
+#   $                    the whole payload, when it is a JSON number
+#   $.temp               key "temp" at the top level
+#   $.ENERGY.Power       nested keys
+#   $['outdoor temp']    a key with spaces or dots (single or double quotes)
+#   $.readings[0]        first item of an array; [-1] is the last
+# The value may be a number, a string holding one ("21.5"), or true/false
+# (plotted as 1/0). Wildcards (*), recursion (..) and filters are not supported.
+#
+# Anything else is a regex: the first capture group is the number, or the
+# whole match when there is no group.
+parsers:
+- name: First number
+  regex: (-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)
+- name: JSON "value"
+  regex: "\"value\"\\s*:\\s*(-?[\\d.eE+-]+)"
+- name: JSON "temp" / "temperature"
+  regex: "\"temp(?:erature)?\"\\s*:\\s*(-?[\\d.eE+-]+)"
+- name: JSON path $.value
+  regex: $.value
+- name: JSON path $.temperature
+  regex: $.temperature
+- name: JSON path $.ENERGY.Power (Tasmota)
+  regex: $.ENERGY.Power
+- name: JSON path first in a list
+  regex: $.readings[0].value
+- name: JSON path last in a list
+  regex: $.readings[-1].value
+- name: JSON path true/false as 1/0
+  regex: $.occupancy
+- name: key=value (after =)
+  regex: =\s*(-?\d+(?:\.\d+)?)
+- name: Percentage
+  regex: (-?\d+(?:\.\d+)?)\s*%
+- name: XML <value>
+  regex: <value>\s*(-?[\d.eE+-]+)\s*</value>
+
+# Colour themes (#rrggbb). Copy one to make your own; `dark` picks the base
+# look (and syntax colours) it builds on.
+themes:
+- name: Nord
+  dark: true
+  background: "#2e3440"
+  field: "#242933"
+  button: "#3b4252"
+  hover: "#434c5e"
+  text: "#d8dee9"
+  accent: "#88c0d0"
+  on_accent: "#2e3440"
+  border: "#4c566a"
+- name: Dracula
+  dark: true
+  background: "#282a36"
+  field: "#21222c"
+  button: "#44475a"
+  hover: "#6272a4"
+  text: "#f8f8f2"
+  accent: "#bd93f9"
+  on_accent: "#282a36"
+  border: "#44475a"
+- name: Solarized
+  dark: true
+  background: "#002b36"
+  field: "#001e26"
+  button: "#073642"
+  hover: "#0d4654"
+  text: "#93a1a1"
+  accent: "#268bd2"
+  on_accent: "#fdf6e3"
+  border: "#2a525e"
+- name: Classic
+  dark: false
+  background: "#d4d0c8"
+  field: "#ffffff"
+  button: "#d4d0c8"
+  hover: "#e4e0d8"
+  text: "#000000"
+  accent: "#0a246a"
+  on_accent: "#ffffff"
+  border: "#808080"
+

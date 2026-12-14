@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 512 512"
+   version="1.1"
+   id="svg7"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs7" />
+  <!-- mqttsuckless at 16-32 px: the hub alone, heavier, no lettering. -->
+  <rect
+     x="16"
+     y="16"
+     width="480"
+     height="480"
+     rx="96"
+     fill="#2e3440"
+     stroke="#4c566a"
+     stroke-width="16"
+     id="rect1" />
+  <g
+     stroke="#d8dee9"
+     stroke-width="40"
+     stroke-linecap="round"
+     id="g3">
+    <line
+       x1="236"
+       y1="256"
+       x2="118"
+       y2="118"
+       id="line1" />
+    <line
+       x1="236"
+       y1="256"
+       x2="118"
+       y2="394"
+       id="line2" />
+    <line
+       x1="236"
+       y1="256"
+       x2="400"
+       y2="256"
+       id="line3" />
+  </g>
+  <circle
+     cx="118"
+     cy="118"
+     r="62"
+     fill="#a3be8c"
+     id="circle3" />
+  <circle
+     cx="118"
+     cy="394"
+     r="62"
+     fill="#ebcb8b"
+     id="circle4" />
+  <circle
+     cx="400"
+     cy="256"
+     r="62"
+     fill="#b48ead"
+     id="circle5" />
+  <circle
+     cx="236"
+     cy="256"
+     r="88"
+     fill="#88c0d0"
+     id="circle6" />
+  <circle
+     cx="236"
+     cy="256"
+     r="36"
+     fill="#2e3440"
+     id="circle7" />
+</svg>
