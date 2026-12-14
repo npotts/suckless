@@ -1,0 +1,52 @@
+# subsonicsuckless config — copy to ~/.config/subsonicsuckless/config.yaml
+default_server: home
+volume: 0.8
+# tray: false            # no tray icon (default true; on Wayland the tray runs the window via XWayland)
+# system_titlebar: true  # use the OS title bar instead of the built-in one (default false)
+cache: ~/.local/share/subsonicsuckless/cache.db
+
+servers:
+  - name: home
+    internal_url: http://192.168.1.10:4747
+    external_url: https://music.example.com
+    username: me
+    password: secret                  # plain text is fine for now (file is 0600)
+    # password_cmd: pass show music   # alternative
+    # api_key: ...                    # alternative (OpenSubsonic)
+    prefer: auto                      # auto | internal | external | offline
+    # max_bitrate: 320                # ask the server to transcode
+    # format: mp3                     # raw = no transcode
+    # insecure: false                 # accept self-signed certs
+
+# Theme: pick a preset; any color listed below it overrides that preset.
+# Presets: dracula | solarized | nord-dark | nord-light   (default: nord-dark)
+theme:
+  preset: nord-dark
+  # opacity: 0.9             # window background, 0.0–1.0 (default 1.0); needs a compositor
+  # Optional overrides, #RRGGBB (values shown are nord-dark's):
+  # background: "#2E3440"     # panels, active tab
+  # surface: "#3B4252"        # inputs, buttons, inactive tabs
+  # surface_hover: "#434C5E"  # hovered widgets
+  # border: "#4C566A"         # separators, outlines
+  # text: "#D8DEE9"
+  # text_strong: "#ECEFF4"    # active tab, now playing
+  # text_weak: "#7B88A1"      # hints, durations, idle icons
+  # accent: "#88C0D0"         # playing track, active toggles
+  # selection: "#5E81AC"      # selected rows
+  # cached: "#A3BE8C"         # fully cached marker
+  # partial: "#EBCB8B"        # partly cached marker
+  # warning: "#EBCB8B"
+  # offline: "#D08770"        # offline indicator
+  # error: "#BF616A"          # errors in the log
+
+# Keyboard shortcuts: list only the ones you change (settings → keys edits these).
+# Binding: [ctrl+][alt+][shift+]key, several separated by commas, empty disables.
+# Commands and defaults:
+#   play_pause: space   next: n          prev: p          seek_forward: right
+#   seek_back: left     shuffle: s       repeat: r        add: a
+#   replace: shift+r    cache: c         uncache: shift+c remove: delete, x
+#   select_down: down   select_up: up    extend_down: shift+down
+#   extend_up: shift+up deselect: esc    files: f         search: /
+#   log: l
+# keys:
+#   replace: enter

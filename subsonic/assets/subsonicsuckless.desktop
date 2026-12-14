@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=subsonicsuckless
+GenericName=Music Player
+Comment=Subsonic/OpenSubsonic music client
+Exec=subsonicsuckless
+Icon=subsonicsuckless
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=subsonic;opensubsonic;music;player;
+StartupWMClass=subsonicsuckless
