@@ -1,3 +1,5 @@
+.PHONY: build release icons install
+
 
 build:
 	cargo build 
@@ -10,3 +12,6 @@ icons:
 	install -Dm644 assets/icon.svg ~/.local/share/icons/hicolor/scalable/apps/mqttsuckless.svg
 	install -Dm644 assets/mqttsuckless.desktop ~/.local/share/applications/mqttsuckless.desktop
 
+
+install: release icons
+	install -Dm755 target/release/mqttsuckless ~/.local/bin/mqttsuckless
