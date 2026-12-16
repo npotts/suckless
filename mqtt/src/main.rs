@@ -17,7 +17,16 @@ mod textview;
 mod theme;
 mod viewer;
 
+/// Release tag (`v1`, `v2`, ...) or `git describe` output; see build.rs.
+pub const VERSION: &str = env!("APP_VERSION");
+
 fn main() -> eframe::Result {
+    let broker = std::env::args().nth(1);
+    if matches!(broker.as_deref(), Some("-V" | "--version")) {
+        println!("sucklessMqtt {VERSION}");
+        return Ok(());
+    }
+
     // Use ring for TLS; it builds everywhere without extra toolchains.
     let _ = rustls::crypto::ring::default_provider().install_default();
 
@@ -25,7 +34,7 @@ fn main() -> eframe::Result {
     let loaded = config::load(config::default_path());
     let options = eframe::NativeOptions {
         viewport: eframe::egui::ViewportBuilder::default()
-            .with_title("sucklessMqtt")
+            .with_title(format!("sucklessMqtt {VERSION}"))
             .with_decorations(!loaded.config.ui.custom_title_bar)
             .with_inner_size([1280.0, 820.0])
             .with_min_inner_size([640.0, 400.0])
@@ -38,7 +47,6 @@ fn main() -> eframe::Result {
             ),
         ..Default::default()
     };
-    let broker = std::env::args().nth(1);
     eframe::run_native("sucklessMqtt", options, Box::new(|cc| Ok(Box::new(app::App::new(cc, broker, loaded)))))
 }
 

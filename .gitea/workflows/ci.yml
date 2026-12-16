@@ -1,0 +1,28 @@
+# Gitea Actions twin of .github/workflows/ci.yml: builds every tool on pull requests.
+# (Gitea reads only .gitea/workflows when it exists; GitHub never reads it.)
+name: ci
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tags, for git describe in build.rs
+      - uses: ./.github/actions/setup
+        with:
+          workspaces: |
+            mqtt
+            serial
+            subsonic
+      - name: Build
+        run: |
+          for tool in mqtt serial subsonic; do
+            echo "::group::$tool"
+            (cd "$tool" && cargo build --release --locked)
+            echo "::endgroup::"
+          done

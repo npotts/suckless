@@ -1,0 +1,103 @@
+# Gitea Actions twin of .github/workflows/release.yml.
+#
+# Every push to master (i.e. every merge) cuts the next release: v1, v2, v3, ...
+# One job instead of three plus artifacts: older Gitea can't run
+# upload-artifact@v4, and the three builds share one cargo cache anyway.
+# The tag is only pushed once everything has built, so a failed build leaves
+# no orphan tag and the next merge reuses the number.
+#
+# Token: the job's own token (GITEA_TOKEN) is used. If it can't create
+# releases on your Gitea version, add a repo secret RELEASE_TOKEN holding a
+# personal access token with write:repository and it is used instead.
+name: release
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+# Ignored by Gitea versions without concurrency support; then two very quick
+# merges can race, and the second one's release fails on the existing tag.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITEA_TOKEN }}
+      API: ${{ github.server_url }}/api/v1/repos/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Next release number
+        id: next
+        run: |
+          git fetch --force --tags origin
+          # Re-run on an already released commit: do nothing.
+          existing=$(git tag --points-at HEAD | grep -E '^v[0-9]+$' | head -1 || true)
+          if [ -n "$existing" ]; then
+            echo "$GITHUB_SHA is already $existing"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          last=$(git tag --list 'v*' | grep -E '^v[0-9]+$' | sed 's/^v//' | sort -n | tail -1 || true)
+          echo "PREV=${last:+v$last}" >> "$GITHUB_ENV"
+          tag="v$(( ${last:-0} + 1 ))"
+          echo "next release: $tag"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          # Local only, so `git describe` in build.rs sees the release number.
+          git tag "$tag"
+
+      - uses: ./.github/actions/setup
+        if: steps.next.outputs.skip != 'true'
+        with:
+          workspaces: |
+            mqtt
+            serial
+            subsonic
+
+      - name: Build
+        if: steps.next.outputs.skip != 'true'
+        run: |
+          name="suckless-$TAG-linux-x86_64"
+          mkdir "$name"
+          for pair in mqtt:sucklessMqtt serial:sucklessSerial subsonic:sucklessSubsonic; do
+            tool=${pair%%:*} bin=${pair##*:}
+            echo "::group::$tool"
+            (cd "$tool" && cargo build --release --locked)
+            v=$("$tool/target/release/$bin" --version)
+            echo "$v"
+            [ "$v" = "$bin $TAG" ] || { echo "expected '$bin $TAG', got '$v'"; exit 1; }
+            install -m755 "$tool/target/release/$bin" "$name/"
+            echo "::endgroup::"
+          done
+          cp README.md "$name/"
+          tar -czf "$name.tar.gz" "$name"
+          sha256sum "$name.tar.gz" > "$name.tar.gz.sha256"
+          tar -tzvf "$name.tar.gz"
+          echo "ASSET=$name.tar.gz" >> "$GITHUB_ENV"
+
+      - name: Tag and publish
+        if: steps.next.outputs.skip != 'true'
+        run: |
+          # Gitea has no generated notes: list the commits since the last release.
+          notes=$(git log --no-merges --pretty='- %s (%h)' ${PREV:+"$PREV..HEAD"})
+          body=$(jq -n --arg tag "$TAG" --arg sha "$GITHUB_SHA" --arg notes "$notes" \
+            '{tag_name: $tag, target_commitish: $sha, name: $tag, body: $notes}')
+          # Creating the release creates and pushes the tag on the server.
+          release=$(curl -fsS -X POST "$API/releases" \
+            -H "Authorization: token $TOKEN" -H "Content-Type: application/json" \
+            -d "$body")
+          id=$(echo "$release" | jq -r .id)
+          echo "created release $TAG (id $id)"
+          for f in "$ASSET" "$ASSET.sha256"; do
+            curl -fsS -X POST "$API/releases/$id/assets?name=$f" \
+              -H "Authorization: token $TOKEN" \
+              -F "attachment=@$f" > /dev/null
+            echo "uploaded $f"
+          done

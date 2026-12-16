@@ -766,6 +766,7 @@ impl App {
             if custom {
                 ui.add(egui::Image::new((self.app_icon.id(), egui::vec2(18.0, 18.0))));
                 ui.strong("sucklessMqtt");
+                ui.weak(egui::RichText::new(crate::VERSION).small());
                 ui.separator();
             }
             let settings = ui.button(icons::label(ui.ctx(), icons::SETTINGS, "Settings…"));

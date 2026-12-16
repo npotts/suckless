@@ -115,6 +115,7 @@ impl App {
                         }
                         None => {
                             ui.add(egui::Label::new(RichText::new("sucklessSubsonic").color(t.text_weak)).selectable(false));
+                            ui.add(egui::Label::new(RichText::new(crate::VERSION).small().color(t.text_weak)).selectable(false));
                         }
                     }
                 });

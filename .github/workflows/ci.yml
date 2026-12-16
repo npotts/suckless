@@ -1,0 +1,27 @@
+# Builds every tool on pull requests, so a broken merge never reaches a release.
+name: ci
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [mqtt, serial, subsonic]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # tags, for git describe in build.rs
+      - uses: ./.github/actions/setup
+        with:
+          workspaces: ${{ matrix.tool }}
+      - name: Build
+        working-directory: ${{ matrix.tool }}
+        run: cargo build --release --locked

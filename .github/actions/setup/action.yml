@@ -1,0 +1,27 @@
+name: setup
+description: Rust toolchain, build dependencies and cargo cache.
+
+inputs:
+  workspaces:
+    description: Crate directories to cache (newline or space separated).
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: System packages
+      shell: bash
+      # alsa: rodio/cpal (subsonic). The rest is for eframe/winit and bundled sqlite,
+      # plus curl/jq for publishing. Gitea runner images often run as root
+      # without sudo, so use it only when it is there.
+      run: |
+        SUDO=$(command -v sudo || true)
+        $SUDO apt-get update -qq
+        $SUDO apt-get install -y --no-install-recommends \
+          build-essential ca-certificates curl git jq pkg-config cmake \
+          libasound2-dev libxkbcommon-dev libwayland-dev \
+          libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev
+    - uses: dtolnay/rust-toolchain@stable
+    - uses: Swatinem/rust-cache@v2
+      with:
+        workspaces: ${{ inputs.workspaces }}

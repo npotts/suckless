@@ -11,7 +11,10 @@ mod tray;
 
 use std::path::PathBuf;
 
-const USAGE: &str = "usage: sucklessSubsonic [-c|--config PATH] [-s|--server NAME] [--settings[=general|servers|theme|keys]]";
+/// Release tag (`v1`, `v2`, ...) or `git describe` output; see build.rs.
+pub const VERSION: &str = env!("APP_VERSION");
+
+const USAGE: &str = "usage: sucklessSubsonic [-c|--config PATH] [-s|--server NAME] [--settings[=general|servers|theme|keys]] [-V|--version]";
 
 fn main() -> anyhow::Result<()> {
     let mut cfg_path = config::default_path();
@@ -24,8 +27,12 @@ fn main() -> anyhow::Result<()> {
             "-s" | "--server" => server = Some(args.next().ok_or_else(|| anyhow::anyhow!(USAGE))?),
             "--settings" => open_settings = Some("servers".into()),
             a if a.starts_with("--settings=") => open_settings = Some(a["--settings=".len()..].to_string()),
+            "-V" | "--version" => {
+                println!("sucklessSubsonic {VERSION}");
+                return Ok(());
+            }
             "-h" | "--help" => {
-                println!("{USAGE}\nconfig: {}", cfg_path.display());
+                println!("sucklessSubsonic {VERSION}\n{USAGE}\nconfig: {}", cfg_path.display());
                 return Ok(());
             }
             other => anyhow::bail!("unknown argument '{other}'\n{USAGE}"),
@@ -36,7 +43,7 @@ fn main() -> anyhow::Result<()> {
 
     let mut options = eframe::NativeOptions {
         viewport: eframe::egui::ViewportBuilder::default()
-            .with_title("sucklessSubsonic")
+            .with_title(format!("sucklessSubsonic {VERSION}"))
             .with_app_id("sucklessSubsonic")
             .with_inner_size([1200.0, 760.0])
             .with_icon(app_icon())

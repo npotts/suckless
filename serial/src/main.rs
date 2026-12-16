@@ -8,7 +8,10 @@ mod port;
 mod term;
 mod theme;
 
-const USAGE: &str = "usage: sucklessSerial [--config FILE]";
+/// Release tag (`v1`, `v2`, ...) or `git describe` output; see build.rs.
+pub const VERSION: &str = env!("APP_VERSION");
+
+const USAGE: &str = "usage: sucklessSerial [--config FILE] [--version]";
 
 fn main() -> eframe::Result {
     let mut config = config::default_path();
@@ -16,6 +19,10 @@ fn main() -> eframe::Result {
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--config" | "-c" => config = args.next().map(std::path::PathBuf::from),
+            "-V" | "--version" => {
+                println!("sucklessSerial {VERSION}");
+                return Ok(());
+            }
             "-h" | "--help" => {
                 println!("{USAGE}");
                 return Ok(());
@@ -28,7 +35,7 @@ fn main() -> eframe::Result {
     }
     let options = eframe::NativeOptions {
         viewport: eframe::egui::ViewportBuilder::default()
-            .with_title("sucklessSerial")
+            .with_title(format!("sucklessSerial {VERSION}"))
             .with_inner_size([1360.0, 860.0])
             .with_min_inner_size([800.0, 480.0])
             // So the opacity setting can show the desktop through.

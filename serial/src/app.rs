@@ -1504,7 +1504,7 @@ impl App {
                 }
             });
             ui.menu_button("Help", |ui| {
-                ui.strong(format!("sucklessSerial {}", env!("CARGO_PKG_VERSION")));
+                ui.strong(format!("sucklessSerial {}", crate::VERSION));
                 ui.label("Ports in tabs; settings in the bar under them.");
                 ui.label("In the Terminal every key goes to the device;");
                 ui.label(format!("{} or a click outside leaves it.", self.hint(Action::LeaveTerminal)));

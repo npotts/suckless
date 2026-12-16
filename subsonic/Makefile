@@ -58,6 +58,7 @@ prototype:
 install: release
 	install -Dm755 $(RELEASE_BIN) $(DESTDIR)$(BINDIR)/$(NAME)
 	install -Dm644 assets/subsonicsuckless.desktop $(DESTDIR)$(DATADIR)/applications/$(NAME).desktop
+	sed -i 's|^Exec=$(NAME)|Exec=$(BINDIR)/$(NAME)|' $(DESTDIR)$(DATADIR)/applications/$(NAME).desktop
 	install -Dm644 assets/icon.svg $(ICONDIR)/scalable/apps/$(NAME).svg
 	install -Dm644 assets/icon.png $(ICONDIR)/256x256/apps/$(NAME).png
 	-gtk-update-icon-cache -q -t $(ICONDIR) 2>/dev/null

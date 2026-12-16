@@ -1,0 +1,106 @@
+# Every push to master (i.e. every merge) cuts the next release: v1, v2, v3, ...
+# The tag is only created once all tools have built, so a failed build leaves
+# no orphan tag and the next merge reuses the number.
+name: release
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+# One release at a time, in merge order, so two merges never claim the same number.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.next.outputs.tag }}
+      skip: ${{ steps.next.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: next
+        name: Next release number
+        run: |
+          git fetch --force --tags origin
+          # Re-run on an already released commit: do nothing.
+          if existing=$(git tag --points-at HEAD | grep -E '^v[0-9]+$' | head -1) && [ -n "$existing" ]; then
+            echo "$GITHUB_SHA is already $existing"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          last=$(git tag --list 'v*' | grep -E '^v[0-9]+$' | sed 's/^v//' | sort -n | tail -1)
+          tag="v$(( ${last:-0} + 1 ))"
+          echo "next release: $tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: version
+    if: needs.version.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - { tool: mqtt, bin: sucklessMqtt }
+          - { tool: serial, bin: sucklessSerial }
+          - { tool: subsonic, bin: sucklessSubsonic }
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      # Local only, so `git describe` in build.rs sees the release number.
+      # The real tag is pushed by the release job once every build passed.
+      - name: Tag locally
+        run: git tag "${{ needs.version.outputs.tag }}"
+      - uses: ./.github/actions/setup
+        with:
+          workspaces: ${{ matrix.tool }}
+      - name: Build
+        working-directory: ${{ matrix.tool }}
+        run: |
+          cargo build --release --locked
+          v=$(./target/release/${{ matrix.bin }} --version)
+          echo "$v"
+          [ "$v" = "${{ matrix.bin }} ${{ needs.version.outputs.tag }}" ]
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.bin }}
+          path: ${{ matrix.tool }}/target/release/${{ matrix.bin }}
+          if-no-files-found: error
+
+  release:
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ needs.version.outputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Pack
+        run: |
+          name="suckless-$TAG-linux-x86_64"
+          mkdir "$name"
+          install -m755 dist/* "$name/"
+          cp README.md "$name/"
+          tar -czf "$name.tar.gz" "$name"
+          sha256sum "$name.tar.gz" > "$name.tar.gz.sha256"
+          tar -tzvf "$name.tar.gz"
+          echo "ASSET=$name.tar.gz" >> "$GITHUB_ENV"
+      - name: Tag and publish
+        run: |
+          gh release create "$TAG" "$ASSET" "$ASSET.sha256" \
+            --target "$GITHUB_SHA" \
+            --title "$TAG" \
+            --generate-notes
