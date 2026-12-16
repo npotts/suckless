@@ -1,6 +1,6 @@
-# subsonicsuckless — thin wrapper around cargo.
+# sucklessSubsonic — thin wrapper around cargo.
 #
-#   make              release build -> target/release/subsonicsuckless
+#   make              release build -> target/release/sucklessSubsonic
 #   make debug        debug build
 #   make run          run (debug); pass args with ARGS="-c path/to/config.yaml"
 #   make check        cargo check + clippy + fmt --check
@@ -12,7 +12,7 @@
 #   make deps         install Fedora build dependencies (sudo)
 #   make clean
 
-NAME     := subsonicsuckless
+NAME     := sucklessSubsonic
 CARGO    ?= cargo
 PREFIX   ?= $(HOME)/.local
 BINDIR   ?= $(PREFIX)/bin
@@ -57,7 +57,7 @@ prototype:
 
 install: release
 	install -Dm755 $(RELEASE_BIN) $(DESTDIR)$(BINDIR)/$(NAME)
-	install -Dm644 assets/$(NAME).desktop $(DESTDIR)$(DATADIR)/applications/$(NAME).desktop
+	install -Dm644 assets/subsonicsuckless.desktop $(DESTDIR)$(DATADIR)/applications/$(NAME).desktop
 	install -Dm644 assets/icon.svg $(ICONDIR)/scalable/apps/$(NAME).svg
 	install -Dm644 assets/icon.png $(ICONDIR)/256x256/apps/$(NAME).png
 	-gtk-update-icon-cache -q -t $(ICONDIR) 2>/dev/null

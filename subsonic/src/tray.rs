@@ -46,11 +46,11 @@ impl PlayerTray {
 
 impl Tray for PlayerTray {
     fn id(&self) -> String {
-        "subsonicsuckless".into()
+        "sucklessSubsonic".into()
     }
 
     fn title(&self) -> String {
-        "subsonicsuckless".into()
+        "sucklessSubsonic".into()
     }
 
     fn icon_name(&self) -> String {
@@ -59,7 +59,7 @@ impl Tray for PlayerTray {
 
     fn tool_tip(&self) -> ToolTip {
         ToolTip {
-            title: "subsonicsuckless".into(),
+            title: "sucklessSubsonic".into(),
             description: if self.state.now_playing.is_empty() { "stopped".into() } else { self.state.now_playing.clone() },
             ..Default::default()
         }

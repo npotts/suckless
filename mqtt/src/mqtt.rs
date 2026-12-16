@@ -106,7 +106,7 @@ fn random_client_id() -> String {
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.subsec_nanos())
         .unwrap_or(0);
-    format!("mqttsuckless-{:08x}", nanos ^ std::process::id())
+    format!("sucklessMqtt-{:08x}", nanos ^ std::process::id())
 }
 
 impl Settings {
@@ -530,10 +530,10 @@ mod tests {
             let Ok(env) = rx.recv_timeout(Duration::from_millis(100)) else { continue };
             match env.event {
                 Event::Connected { .. } => {
-                    conn.subscribe("mqttsuckless/test/#", 1).unwrap();
+                    conn.subscribe("sucklessMqtt/test/#", 1).unwrap();
                     std::thread::sleep(Duration::from_millis(200));
                     let status = std::process::Command::new("mosquitto_pub")
-                        .args(["-p", "18831", "-t", "mqttsuckless/test/a", "-m", "hello\u{1}"])
+                        .args(["-p", "18831", "-t", "sucklessMqtt/test/a", "-m", "hello\u{1}"])
                         .status()
                         .unwrap();
                     assert!(status.success());
@@ -545,7 +545,7 @@ mod tests {
             }
         }
         let m = got.unwrap_or_else(|| panic!("{label}: no message"));
-        assert_eq!(m.topic, "mqttsuckless/test/a");
+        assert_eq!(m.topic, "sucklessMqtt/test/a");
         assert_eq!(&m.payload[..], b"hello\x01");
         conn.disconnect();
         let stopped = (0..50).any(|_| {

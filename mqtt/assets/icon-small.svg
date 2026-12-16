@@ -9,7 +9,7 @@
    xmlns:svg="http://www.w3.org/2000/svg">
   <defs
      id="defs7" />
-  <!-- mqttsuckless at 16-32 px: the hub alone, heavier, no lettering. -->
+  <!-- sucklessMqtt at 16-32 px: the hub alone, heavier, no lettering. -->
   <rect
      x="16"
      y="16"

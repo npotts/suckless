@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=subsonicsuckless
+Name=sucklessSubsonic
 GenericName=Music Player
 Comment=Subsonic/OpenSubsonic music client
-Exec=subsonicsuckless
-Icon=subsonicsuckless
+Exec=sucklessSubsonic
+Icon=sucklessSubsonic
 Terminal=false
 Categories=AudioVideo;Audio;Player;
 Keywords=subsonic;opensubsonic;music;player;
-StartupWMClass=subsonicsuckless
+StartupWMClass=sucklessSubsonic

@@ -45,7 +45,7 @@ fn build_client(srv: &ServerConfig, url: &str, auth: Auth) -> Result<Client> {
         http = http.danger_accept_invalid_certs(true);
     }
     Ok(Client::new(url.trim().trim_end_matches('/'), auth)?
-        .with_client_name("subsonicsuckless")
+        .with_client_name("sucklessSubsonic")
         .with_http_client(http.build()?))
 }
 

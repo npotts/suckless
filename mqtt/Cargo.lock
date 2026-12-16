@@ -2367,32 +2367,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "mqttsuckless"
-version = "0.1.0"
-dependencies = [
- "base64 0.22.1",
- "bytes",
- "chrono",
- "dirs",
- "eframe",
- "egui",
- "egui_extras",
- "egui_kittest",
- "egui_plot",
- "image",
- "pollster 1.0.1",
- "quick-xml 0.42.0",
- "regex",
- "rfd",
- "rumqttc",
- "rustls",
- "rustls-native-certs",
- "serde",
- "serde-saphyr",
- "serde_json",
-]
-
-[[package]]
 name = "multiversion_no_op"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4033,6 +4007,32 @@ name = "subtle"
 version = "2.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
+
+[[package]]
+name = "sucklessMqtt"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "bytes",
+ "chrono",
+ "dirs",
+ "eframe",
+ "egui",
+ "egui_extras",
+ "egui_kittest",
+ "egui_plot",
+ "image",
+ "pollster 1.0.1",
+ "quick-xml 0.42.0",
+ "regex",
+ "rfd",
+ "rumqttc",
+ "rustls",
+ "rustls-native-certs",
+ "serde",
+ "serde-saphyr",
+ "serde_json",
+]
 
 [[package]]
 name = "syn"

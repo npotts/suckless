@@ -114,7 +114,7 @@ impl App {
                             ui.add(egui::Label::new(album).selectable(false).truncate());
                         }
                         None => {
-                            ui.add(egui::Label::new(RichText::new("subsonicsuckless").color(t.text_weak)).selectable(false));
+                            ui.add(egui::Label::new(RichText::new("sucklessSubsonic").color(t.text_weak)).selectable(false));
                         }
                     }
                 });

@@ -25,21 +25,21 @@ fn main() -> eframe::Result {
     let loaded = config::load(config::default_path());
     let options = eframe::NativeOptions {
         viewport: eframe::egui::ViewportBuilder::default()
-            .with_title("mqttsuckless")
+            .with_title("sucklessMqtt")
             .with_decorations(!loaded.config.ui.custom_title_bar)
             .with_inner_size([1280.0, 820.0])
             .with_min_inner_size([640.0, 400.0])
             // So the opacity setting can show the desktop through.
             .with_transparent(true)
-            // Wayland matches the window to mqttsuckless.desktop by this.
-            .with_app_id("mqttsuckless")
+            // Wayland matches the window to sucklessMqtt.desktop by this.
+            .with_app_id("sucklessMqtt")
             .with_icon(
                 eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon-256.png")).expect("bundled icon is a valid PNG"),
             ),
         ..Default::default()
     };
     let broker = std::env::args().nth(1);
-    eframe::run_native("mqttsuckless", options, Box::new(|cc| Ok(Box::new(app::App::new(cc, broker, loaded)))))
+    eframe::run_native("sucklessMqtt", options, Box::new(|cc| Ok(Box::new(app::App::new(cc, broker, loaded)))))
 }
 
 

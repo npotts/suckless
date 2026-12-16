@@ -765,7 +765,7 @@ impl App {
             ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
             if custom {
                 ui.add(egui::Image::new((self.app_icon.id(), egui::vec2(18.0, 18.0))));
-                ui.strong("mqttsuckless");
+                ui.strong("sucklessMqtt");
                 ui.separator();
             }
             let settings = ui.button(icons::label(ui.ctx(), icons::SETTINGS, "Settings…"));
@@ -1711,7 +1711,7 @@ mod ui_tests {
     #[test]
     #[ignore]
     fn render_views() {
-        let dir = std::env::temp_dir().join(format!("mqttsuckless-ui-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sucklessMqtt-ui-{}", std::process::id()));
         let path = dir.join("config.yaml");
         let mut harness = Harness::builder()
             .with_size([1400.0, 900.0])
@@ -1916,7 +1916,7 @@ mod ui_tests {
     #[test]
     #[ignore]
     fn right_click_copy_select_all_and_pause() {
-        let dir = std::env::temp_dir().join(format!("mqttsuckless-copy-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sucklessMqtt-copy-{}", std::process::id()));
         let mut harness = Harness::builder()
             .with_size([1400.0, 900.0])
             .build_eframe(|cc| App::with_config_path(cc, None, Some(dir.join("config.yaml"))));
@@ -1990,7 +1990,7 @@ mod ui_tests {
     #[test]
     #[ignore]
     fn right_click_shows_a_topic_in_another_tab() {
-        let dir = std::env::temp_dir().join(format!("mqttsuckless-show-in-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sucklessMqtt-show-in-{}", std::process::id()));
         let mut harness = Harness::builder()
             .with_size([1400.0, 900.0])
             .build_eframe(|cc| App::with_config_path(cc, None, Some(dir.join("config.yaml"))));
@@ -2048,7 +2048,7 @@ mod ui_tests {
 #[test]
     #[ignore]
     fn plot_tab_plots_values_over_time() {
-        let dir = std::env::temp_dir().join(format!("mqttsuckless-plot-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sucklessMqtt-plot-{}", std::process::id()));
         let mut harness = Harness::builder()
             .with_size([1400.0, 900.0])
             .wgpu()
@@ -2123,7 +2123,7 @@ mod ui_tests {
     #[test]
     #[ignore]
     fn table_filter() {
-        let dir = std::env::temp_dir().join(format!("mqttsuckless-filter-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sucklessMqtt-filter-{}", std::process::id()));
         let mut harness = Harness::builder()
             .with_size([1400.0, 900.0])
             .wgpu()
@@ -2175,7 +2175,7 @@ mod ui_tests {
     #[test]
     #[ignore]
     fn props_pane_is_mqtt5_only() {
-        let dir = std::env::temp_dir().join(format!("mqttsuckless-props-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sucklessMqtt-props-{}", std::process::id()));
         let mut harness = Harness::builder()
             .with_size([1400.0, 900.0])
             .wgpu()
@@ -2230,7 +2230,7 @@ mod ui_tests {
     #[test]
     #[ignore]
     fn keybindings() {
-        let dir = std::env::temp_dir().join(format!("mqttsuckless-keys-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sucklessMqtt-keys-{}", std::process::id()));
         let mut harness = Harness::builder()
             .with_size([1400.0, 900.0])
             .wgpu()
@@ -2288,7 +2288,7 @@ mod ui_tests {
 
         /// Starts the app on a config with two connections to the local broker.
     fn start_with(name: &str, set: impl FnOnce(&mut Config)) -> (Harness<'static, App>, std::path::PathBuf) {
-        let dir = std::env::temp_dir().join(format!("mqttsuckless-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sucklessMqtt-{name}-{}", std::process::id()));
         let path = dir.join("config.yaml");
         let mut config = Config::default();
         config.connections[0].broker.port = 18831;
@@ -2345,7 +2345,7 @@ mod ui_tests {
         use crate::mqtt::Protocol;
         for protocol in [Protocol::V311, Protocol::V5] {
             let tag = format!("{}-{:?}", std::process::id(), protocol);
-            let dir = std::env::temp_dir().join(format!("mqttsuckless-send-{tag}"));
+            let dir = std::env::temp_dir().join(format!("sucklessMqtt-send-{tag}"));
             let mut harness = Harness::builder()
                 .with_size([1400.0, 900.0])
                 .wgpu()
@@ -2443,7 +2443,7 @@ mod ui_tests {
     #[test]
     #[ignore]
     fn subscription_edits_apply_to_live_connection() {
-        let dir = std::env::temp_dir().join(format!("mqttsuckless-live-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sucklessMqtt-live-{}", std::process::id()));
         let path = dir.join("config.yaml");
         let mut harness = Harness::builder()
             .with_size([1200.0, 800.0])
@@ -2516,7 +2516,7 @@ mod pane_size_tests {
     }
 
     fn pane_sizes(name: &str, ppp: f32, tab: Tab, setup: impl FnOnce(&mut App)) -> (Vec<f32>, Vec<f32>) {
-        let dir = std::env::temp_dir().join(format!("mqttsuckless-width-{}-{name}-{ppp}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sucklessMqtt-width-{}-{name}-{ppp}", std::process::id()));
         let mut harness = Harness::builder()
             .with_size([1400.0, 900.0])
             .with_pixels_per_point(ppp)

@@ -11,7 +11,7 @@ mod tray;
 
 use std::path::PathBuf;
 
-const USAGE: &str = "usage: subsonicsuckless [-c|--config PATH] [-s|--server NAME] [--settings[=general|servers|theme|keys]]";
+const USAGE: &str = "usage: sucklessSubsonic [-c|--config PATH] [-s|--server NAME] [--settings[=general|servers|theme|keys]]";
 
 fn main() -> anyhow::Result<()> {
     let mut cfg_path = config::default_path();
@@ -36,8 +36,8 @@ fn main() -> anyhow::Result<()> {
 
     let mut options = eframe::NativeOptions {
         viewport: eframe::egui::ViewportBuilder::default()
-            .with_title("subsonicsuckless")
-            .with_app_id("subsonicsuckless")
+            .with_title("sucklessSubsonic")
+            .with_app_id("sucklessSubsonic")
             .with_inner_size([1200.0, 760.0])
             .with_icon(app_icon())
             // Always transparent so theme.opacity can change live; opaque fills look the same.
@@ -53,7 +53,7 @@ fn main() -> anyhow::Result<()> {
         }));
     }
     eframe::run_native(
-        "subsonicsuckless",
+        "sucklessSubsonic",
         options,
         Box::new(move |cc| Ok(Box::new(app::App::new(cc, cfg_path, cfg, server, open_settings)))),
     )

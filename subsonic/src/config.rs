@@ -148,11 +148,11 @@ impl ServerConfig {
 }
 
 pub fn default_path() -> PathBuf {
-    dirs::config_dir().unwrap_or_else(|| PathBuf::from(".")).join("subsonicsuckless").join("config.yaml")
+    dirs::config_dir().unwrap_or_else(|| PathBuf::from(".")).join("sucklessSubsonic").join("config.yaml")
 }
 
 fn default_cache_path() -> String {
-    "~/.local/share/subsonicsuckless/cache.db".to_string()
+    "~/.local/share/sucklessSubsonic/cache.db".to_string()
 }
 
 /// Expand a leading `~/` to the home directory.

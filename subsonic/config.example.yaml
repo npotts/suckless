@@ -1,9 +1,9 @@
-# subsonicsuckless config — copy to ~/.config/subsonicsuckless/config.yaml
+# sucklessSubsonic config — copy to ~/.config/sucklessSubsonic/config.yaml
 default_server: home
 volume: 0.8
 # tray: false            # no tray icon (default true; on Wayland the tray runs the window via XWayland)
 # system_titlebar: true  # use the OS title bar instead of the built-in one (default false)
-cache: ~/.local/share/subsonicsuckless/cache.db
+cache: ~/.local/share/sucklessSubsonic/cache.db
 
 servers:
   - name: home

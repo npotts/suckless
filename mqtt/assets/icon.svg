@@ -9,7 +9,7 @@
    xmlns:svg="http://www.w3.org/2000/svg">
   <defs
      id="defs8" />
-  <!-- mqttsuckless: a broker hub fanning out to three clients, over "mSL". -->
+  <!-- sucklessMqtt: a broker hub fanning out to three clients, over "mSL". -->
   <rect
      x="16"
      y="16"

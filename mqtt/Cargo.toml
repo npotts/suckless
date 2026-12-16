@@ -1,5 +1,5 @@
 [package]
-name = "mqttsuckless"
+name = "sucklessMqtt"
 version = "0.1.0"
 edition = "2024"
 

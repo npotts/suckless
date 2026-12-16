@@ -1,5 +1,5 @@
 //! Persistent configuration: one YAML file in the platform config directory
-//! (`$XDG_CONFIG_HOME/mqttsuckless/config.yaml` on Linux). Every section
+//! (`$XDG_CONFIG_HOME/sucklessMqtt/config.yaml` on Linux). Every section
 //! defaults when missing so older files keep loading as sections are added.
 
 use std::fs;
@@ -11,9 +11,9 @@ use serde::{Deserialize, Serialize};
 use crate::log::Level;
 use crate::mqtt::Settings;
 
-const APP_DIR: &str = "mqttsuckless";
+const APP_DIR: &str = "sucklessMqtt";
 const FILE_NAME: &str = "config.yaml";
-const HEADER: &str = "# mqttsuckless configuration. Edit while the app is closed; it rewrites this file.\n";
+const HEADER: &str = "# sucklessMqtt configuration. Edit while the app is closed; it rewrites this file.\n";
 /// Written to the config path on first run: the defaults, with comments.
 const PACKAGED: &str = include_str!("../assets/default-config.yaml");
 
@@ -506,7 +506,7 @@ mod tests {
 
     #[test]
     fn roundtrip_through_disk() {
-        let dir = std::env::temp_dir().join(format!("mqttsuckless-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sucklessMqtt-test-{}", std::process::id()));
         let path = dir.join("config.yaml");
         let mut config = Config::default();
         let mut p = Profile::new("Prod: broker #1");
@@ -536,7 +536,7 @@ mod tests {
 
     #[test]
     fn first_run_installs_the_packaged_config() {
-        let dir = std::env::temp_dir().join(format!("mqttsuckless-first-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sucklessMqtt-first-{}", std::process::id()));
         let path = dir.join("sub").join("config.yaml");
         let loaded = load(Some(path.clone()));
         assert_eq!(fs::read_to_string(&path).unwrap(), PACKAGED);
@@ -567,7 +567,7 @@ mod tests {
 
     #[test]
     fn broken_file_is_backed_up() {
-        let dir = std::env::temp_dir().join(format!("mqttsuckless-bad-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sucklessMqtt-bad-{}", std::process::id()));
         fs::create_dir_all(&dir).unwrap();
         let path = dir.join("config.yaml");
         fs::write(&path, "connections: [ {name: x, port: notanumber} ]").unwrap();

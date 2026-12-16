@@ -1,4 +1,4 @@
-# mqttsuckless configuration.
+# sucklessMqtt configuration.
 #
 # Installed on first run from the defaults packaged with the app. The app
 # rewrites this file as you change settings (and drops these comments when it

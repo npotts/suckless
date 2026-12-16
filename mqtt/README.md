@@ -1,6 +1,6 @@
-# The Book of mqttsuckless
+# The Book of sucklessMqtt
 
-<p align="center"><img src="assets/icon-256.png" width="128" alt="mqttsuckless icon: a broker hub fanning out to three clients"></p>
+<p align="center"><img src="assets/icon-256.png" width="128" alt="sucklessMqtt icon: a broker hub fanning out to three clients"></p>
 
 *Being a true and faithful account of the MQTT client that was made in the
 image of its users, compiled and not interpreted, and in which there is no
@@ -80,9 +80,9 @@ Passwords are stored in cleartext.
 
 
 ```
-~/.config/mqttsuckless/config.yaml      (Linux)
-~/Library/Application Support/mqttsuckless/config.yaml   (macOS)
-%APPDATA%\mqttsuckless\config.yaml      (Windows)
+~/.config/sucklessMqtt/config.yaml      (Linux)
+~/Library/Application Support/sucklessMqtt/config.yaml   (macOS)
+%APPDATA%\sucklessMqtt\config.yaml      (Windows)
 ```
 
 ## Building and Testing
@@ -97,8 +97,8 @@ cargo test -- --include-ignored     # also the UI and broker tests
 
 ```sh
 cargo build --release
-./target/release/mqttsuckless              # opens the default (or last) connection
-./target/release/mqttsuckless broker:1883  # or a host, or a saved connection's name
+./target/release/sucklessMqtt              # opens the default (or last) connection
+./target/release/sucklessMqtt broker:1883  # or a host, or a saved connection's name
 ```
 
 
@@ -111,8 +111,8 @@ Install the icon and the menu entry:
 
 ```sh
 for s in 16 24 32 48 64 128 256 512; do
-  install -Dm644 assets/icon-$s.png ~/.local/share/icons/hicolor/${s}x${s}/apps/mqttsuckless.png
+  install -Dm644 assets/icon-$s.png ~/.local/share/icons/hicolor/${s}x${s}/apps/sucklessMqtt.png
 done
-install -Dm644 assets/icon.svg ~/.local/share/icons/hicolor/scalable/apps/mqttsuckless.svg
-install -Dm644 assets/mqttsuckless.desktop ~/.local/share/applications/mqttsuckless.desktop
+install -Dm644 assets/icon.svg ~/.local/share/icons/hicolor/scalable/apps/sucklessMqtt.svg
+install -Dm644 assets/mqttsuckless.desktop ~/.local/share/applications/sucklessMqtt.desktop
 ```
