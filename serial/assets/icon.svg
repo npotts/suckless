@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="512" height="512" viewBox="0 0 512 512" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <!-- sucklessSerial: a DE-9 serial connector with a square-wave signal above it. -->
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="#2e3440" stroke="#4c566a" stroke-width="10"/>
+  <!-- the signal: a few bits on the wire -->
+  <polyline points="72,180 120,180 120,100 184,100 184,180 216,180 216,100 312,100 312,180 344,180 344,100 392,100 392,180 440,180"
+            fill="none" stroke="#88c0d0" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- the connector shell (a trapezoid, wider at the top) -->
+  <path d="M86 248 H426 Q446 248 442 268 L414 404 Q410 424 390 424 H122 Q102 424 98 404 L70 268 Q66 248 86 248 Z"
+        fill="#3b4252" stroke="#d8dee9" stroke-width="14" stroke-linejoin="round"/>
+  <!-- five pins over four -->
+  <g fill="#ebcb8b">
+    <circle cx="136" cy="300" r="20"/>
+    <circle cx="196" cy="300" r="20"/>
+    <circle cx="256" cy="300" r="20"/>
+    <circle cx="316" cy="300" r="20"/>
+    <circle cx="376" cy="300" r="20"/>
+    <circle cx="166" cy="368" r="20"/>
+    <circle cx="226" cy="368" r="20"/>
+    <circle cx="286" cy="368" r="20"/>
+    <circle cx="346" cy="368" r="20"/>
+  </g>
+</svg>

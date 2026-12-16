@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=sucklessSerial
+GenericName=Serial terminal
+Comment=Read, write, frame, plot and capture serial ports
+Exec=sucklessSerial
+Icon=sucklessSerial
+Terminal=false
+Categories=Development;Electronics;Utility;
+Keywords=serial;uart;tty;terminal;rs232;usb;
+StartupWMClass=sucklessSerial

@@ -1,0 +1,31 @@
+[package]
+name = "sucklessSerial"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.37"
+egui = { version = "0.37", features = ["monochrome_emoji_fonts"] }
+egui_extras = "0.37"
+egui_plot = "0.38"
+chrono = { version = "0.4.40", default-features = false, features = ["clock"] }
+regex = "1.13.1"
+serde = { version = "1", features = ["derive"] }
+serde-saphyr = "2"
+dirs = "7"
+image = { version = "0.25", default-features = false, features = ["png"] }
+rfd = "0.17.2"
+pollster = "1.0.1"
+# No libudev: on Linux, ports and their USB details come from sysfs.
+serialport = { version = "4.10", default-features = false }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[dev-dependencies]
+egui_kittest = { version = "0.37", features = ["eframe", "snapshot", "wgpu"] }
